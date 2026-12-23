@@ -196,6 +196,7 @@ h2.cap{text-transform:uppercase;letter-spacing:-.025em}
 .gnav button:hover{background:var(--navy);color:#fff;border-color:#5f86e0}
 .gals .note a{color:var(--neon)}
 .pc img.ph{display:block;width:100%;height:190px;object-fit:cover;transform:translateZ(30px);filter:saturate(1.05) contrast(1.03)}
+.pc:nth-child(6) img.ph{object-position:50% 45%}
 .portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .portrait span{background:rgba(5,5,5,.75);padding:6px 12px;border-radius:999px;right:auto;color:#e9e9e4}
 
@@ -758,7 +759,7 @@ function renderCine(){
  $('chap').innerHTML=chaps.map(c=>`<article class="ch rv"><img src="${PURL[c[0]]||''}" alt="" loading="lazy"><div class="b"><small>${c[1]}</small><h3>${T(c[2],c[3])}<em>${T(c[4],c[5])}</em></h3><p>${T(c[6],c[7])}</p></div></article>`).join('');
  renderGal();document.querySelectorAll('img[data-ph]').forEach(im=>{if(PURL[im.dataset.ph])im.src=PURL[im.dataset.ph]});if($('pimg'))$('pimg').src=PURL.coach||'';drawShots();onScroll();
 }
-const PH={1:'mini',2:'inicia',3:'perfec',4:'compet',5:'adultos',6:'coach_girl'};const PURL={};for(const [k,v] of Object.entries(window.PHOTOS||{})){const b=atob(v),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);PURL[k]=URL.createObjectURL(new Blob([u],{type:'image/webp'}))}
+const PH={1:'mini',2:'inicia',3:'perfec',4:'compet',5:'adultos',6:'story'};const PURL={};for(const [k,v] of Object.entries(window.PHOTOS||{})){const b=atob(v),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);PURL[k]=URL.createObjectURL(new Blob([u],{type:'image/webp'}))}
 const gal=[['montana','Pistas con vistas al Teide y al mar','Courts with mountain and ocean views'],['story','Clase de iniciación con entrenador','Beginner lesson with a coach'],['baseline','Trabajo de fondo de pista','Baseline work'],['coach_hit','El entrenador muestra el golpe','The coach demonstrates the stroke'],['cenital','Nuestras pistas, a vista de dron','Our courts from the air'],['group','Entrenamiento personalizado','One-to-one coaching'],['compet','Preparando la competición','Getting ready to compete'],['mini','Minitenis en grupo','Mini tennis group']];
 function renderGal(){$('gal').innerHTML=gal.map((g,i)=>`<figure class="gi${i%3===0?' tall':''}"><img src="${PURL[g[0]]||''}" alt="${esc(T(g[1],g[2]))}" loading="lazy"><figcaption>${esc(T(g[1],g[2]))}</figcaption></figure>`).join('')}
 const FR=window.FRAMES||[],bm=new Array(FR.length);let floaded=0;
