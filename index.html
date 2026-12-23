@@ -526,22 +526,22 @@ footer .leg{border-top:1px solid var(--line);margin-top:34px;padding-top:18px;fo
 <!-- INSCRIPCIÓN -->
 <section class="band" id="inscripcion"><div class="in">
   <h2 class="rv"><span data-es="Inscripción" data-en="Enrolment">Inscripción</span> <span class="hl" data-es="en 2 minutos" data-en="in 2 minutes">en 2 minutos</span></h2>
-  <p class="lead rv" data-es="Envía tu solicitud y Christian la revisará personalmente para asignarte el grupo, el día y la sede ideales. Recibirás tu horario por email y WhatsApp." data-en="Send your application and Christian will personally review it to assign the right group, day and venue. You'll get your schedule by email and WhatsApp.">Envía tu solicitud y Christian la revisará personalmente para asignarte el grupo, el día y la sede ideales. Recibirás tu horario por email y WhatsApp.</p>
+  <p class="lead rv" data-es="Envía tu solicitud y Christian la revisará personalmente para asignarte el grupo, el día y la sede ideales. Se envía por WhatsApp y la respuesta te llega por ahí mismo." data-en="Send your application and Christian will personally review it to assign the right group, day and venue. It is sent by WhatsApp, and you'll get the reply there too.">Envía tu solicitud y Christian la revisará personalmente para asignarte el grupo, el día y la sede ideales. Se envía por WhatsApp y la respuesta te llega por ahí mismo.</p>
   <div class="shell rv" id="v-form">
     <div class="pbar" id="pb"><i class="on"></i><i></i><i></i><i></i></div>
     <form id="f" novalidate>
       <fieldset style="border:0;padding:0;margin:0" data-step="0">
         <h3 data-es="1 de 4 · Alumno" data-en="1 of 4 · Player">1 de 4 · Alumno</h3>
         <div class="row">
-          <label><span data-es="Nombre y apellidos del alumno" data-en="Player's full name">Nombre y apellidos del alumno</span><input id="f-name" value="Lucía Martín"></label>
-          <label><span data-es="Fecha de nacimiento" data-en="Date of birth">Fecha de nacimiento</span><input id="f-dob" type="date" value="2018-03-14"></label>
+          <label><span data-es="Nombre y apellidos del alumno" data-en="Player's full name">Nombre y apellidos del alumno</span><input id="f-name" autocomplete="off" maxlength="80"></label>
+          <label><span data-es="Fecha de nacimiento" data-en="Date of birth">Fecha de nacimiento</span><input id="f-dob" type="date"></label>
         </div>
         <p class="note" id="age-note"></p>
       </fieldset>
       <fieldset class="hidden" style="border:0;padding:0;margin:0" data-step="1">
         <h3 data-es="2 de 4 · Tenis" data-en="2 of 4 · Tennis">2 de 4 · Tenis</h3>
         <div class="row">
-          <label><span data-es="Nivel" data-en="Level">Nivel</span><select id="f-lvl"><option>Nunca he jugado</option><option selected>Juego un poco</option><option>Juego habitualmente</option><option>Compito / licencia federativa</option></select></label>
+          <label><span data-es="Nivel" data-en="Level">Nivel</span><select id="f-lvl"><option selected>Nunca he jugado</option><option>Juego un poco</option><option>Juego habitualmente</option><option>Compito / licencia federativa</option></select></label>
           <label><span data-es="Modalidad" data-en="Format">Modalidad</span><select id="f-mod"><option selected>Grupal</option><option>Individual</option><option>Clase de prueba</option></select></label>
         </div>
         <label><span data-es="Sede preferida" data-en="Preferred venue">Sede preferida</span><select id="f-sede"><option selected>Nexsport Club (El Galeón)</option><option>Colegio Internacional Costa Adeje</option><option>Me da igual</option></select></label>
@@ -549,27 +549,28 @@ footer .leg{border-top:1px solid var(--line);margin-top:34px;padding-top:18px;fo
         <div class="avail" id="avail"></div>
       </fieldset>
       <fieldset class="hidden" style="border:0;padding:0;margin:0" data-step="2">
-        <h3 data-es="3 de 4 · Contacto y salud" data-en="3 of 4 · Contact and health">3 de 4 · Contacto y salud</h3>
+        <h3 data-es="3 de 4 · Contacto" data-en="3 of 4 · Contact">3 de 4 · Contacto</h3>
         <div class="row">
-          <label><span data-es="Padre, madre o tutor" data-en="Parent or guardian">Padre, madre o tutor</span><input id="f-tutor" value="Marta Rodríguez"></label>
-          <label>WhatsApp<input id="f-tel" type="tel" value="+34 600 555 123"></label>
+          <label><span data-es="Persona de contacto (padre, madre o tutor si es menor)" data-en="Contact person (parent or guardian if under 18)">Persona de contacto (padre, madre o tutor si es menor)</span><input id="f-tutor" autocomplete="name" maxlength="80"></label>
+          <label>WhatsApp<input id="f-tel" type="tel" autocomplete="tel" maxlength="25" placeholder="+34 …"></label>
         </div>
-        <label><span data-es="Observaciones médicas o alergias" data-en="Medical notes or allergies">Observaciones médicas o alergias</span><textarea id="f-med" rows="2">Alergia a frutos secos</textarea></label>
-        <p class="note" data-es="Solo lo verán el director y el entrenador del grupo, para la seguridad del alumno." data-en="Only the director and the group's coach will see this, for the player's safety.">Solo lo verán el director y el entrenador del grupo, para la seguridad del alumno.</p>
+        <p class="note" data-es="¿Alergias o alguna condición médica? No la escribas aquí: coméntasela a Christian en privado antes de la primera clase." data-en="Any allergies or medical conditions? Don't write them here: tell Christian privately before the first lesson.">¿Alergias o alguna condición médica? No la escribas aquí: coméntasela a Christian en privado antes de la primera clase.</p>
       </fieldset>
       <fieldset class="hidden" style="border:0;padding:0;margin:0" data-step="3">
         <h3 data-es="4 de 4 · Consentimientos" data-en="4 of 4 · Consent">4 de 4 · Consentimientos</h3>
-        <label class="chk"><input id="f-rgpd" type="checkbox"><span data-es="He leído y acepto la Política de Privacidad y consiento el tratamiento de los datos del menor, incluidos los de salud. (Obligatorio)" data-en="I have read and accept the Privacy Policy and consent to the processing of the minor's data, including health data. (Required)">He leído y acepto la Política de Privacidad y consiento el tratamiento de los datos del menor, incluidos los de salud. (Obligatorio)</span></label>
+        <label class="chk"><input id="f-rgpd" type="checkbox"><span data-es="Consiento que la academia use estos datos, que se enviarán por WhatsApp, para gestionar la solicitud. Si el alumno es menor, soy su padre, madre o tutor. (Obligatorio)" data-en="I consent to the academy using these details, which are sent by WhatsApp, to handle this application. If the player is under 18, I am their parent or guardian. (Required)">Consiento que la academia use estos datos, que se enviarán por WhatsApp, para gestionar la solicitud. Si el alumno es menor, soy su padre, madre o tutor. (Obligatorio)</span></label>
         <span style="font-weight:600;font-size:14px" data-es="Derechos de imagen (elige una opción)" data-en="Image rights (choose one)">Derechos de imagen (elige una opción)</span>
         <label class="chk" style="margin-top:8px"><input id="f-img-y" type="radio" name="img"><span data-es="Autorizo la publicación de imágenes del alumno en la web y redes del club" data-en="I authorise publishing images of the player on the club's website and social media">Autorizo la publicación de imágenes del alumno en la web y redes del club</span></label>
         <label class="chk"><input id="f-img-n" type="radio" name="img"><span data-es="No autorizo" data-en="I do not authorise">No autorizo</span></label>
-        <p class="note" id="err" style="color:var(--neon)"></p>
       </fieldset>
       <div class="ok hidden" id="done">
-        <div class="big">✓</div>
-        <h3 data-es="¡Solicitud recibida!" data-en="Application received!">¡Solicitud recibida!</h3>
-        <p class="lead" style="margin:0 auto 18px" data-es="Todavía no es una plaza confirmada: Christian revisará los grupos y te escribirá en menos de 48 h." data-en="This is not yet a confirmed place: Christian will review the groups and reply within 48 hours.">Todavía no es una plaza confirmada: Christian revisará los grupos y te escribirá en menos de 48 h.</p>
+        <div class="big">→</div>
+        <h3 data-es="Último paso: envía el mensaje" data-en="Last step: send the message">Último paso: envía el mensaje</h3>
+        <p class="lead" style="margin:0 auto 18px" data-es="Tu solicitud está escrita en WhatsApp, pero no llega a la academia hasta que pulses enviar allí. Después, Christian revisará los grupos y te responderá. La plaza no está confirmada hasta entonces." data-en="Your application is written in WhatsApp, but the academy only gets it once you press send there. Christian will then review the groups and reply. Your place is not confirmed until then.">Tu solicitud está escrita en WhatsApp, pero no llega a la academia hasta que pulses enviar allí. Después, Christian revisará los grupos y te responderá. La plaza no está confirmada hasta entonces.</p>
+        <a class="btn n" id="wa-go" target="_blank" rel="noopener" href="https://wa.me/34611662877" data-es="Abrir WhatsApp" data-en="Open WhatsApp">Abrir WhatsApp</a>
+        <button type="button" class="btn o" id="wa-edit" data-es="Corregir datos" data-en="Edit details">Corregir datos</button>
       </div>
+      <p class="note" id="err" role="alert" style="color:var(--neon)"></p>
       <div class="nav2" id="nav2">
         <button type="button" class="btn o" id="prev" data-es="Atrás" data-en="Back">Atrás</button>
         <button type="button" class="btn n" id="next">Siguiente</button>
@@ -664,7 +665,7 @@ const art=n=>`<svg class="art" viewBox="0 0 300 150" preserveAspectRatio="xMidYM
 
 /* ================= RENDER (idioma) ================= */
 const slots=['L','M','X','J','V'],slotsEn=['M','T','W','T','F'],fr=['15:30','17:00','18:30'];
-const av=new Set(['L-17:00','X-17:00']);
+const av=new Set();
 let step=0;
 function ageOf(d){if(!d)return 0;const [y,m,dd]=d.split('-').map(Number);const t=new Date();let a=t.getFullYear()-y;if(t.getMonth()+1<m||(t.getMonth()+1===m&&t.getDate()<dd))a--;return a}
 
@@ -684,8 +685,8 @@ function render(){
  $('m-q').placeholder=T('Busca tu dirección, hotel o urbanización (p. ej. Playa de Fañabé)','Search your address, hotel or area (e.g. Fañabé Beach)');
  ageNote();showStep();showMap();reveal();tilt();
 }
-function ageNote(){const a=ageOf($('f-dob').value);$('age-note').textContent=a<3?T('Nuestras clases empiezan a partir de los 3 años.','Our lessons start from age 3.'):T(`Edad calculada: ${a} años.`,`Calculated age: ${a}.`)}
-function showStep(){document.querySelectorAll('[data-step]').forEach(f=>f.classList.toggle('hidden',+f.dataset.step!==step||!$('done').classList.contains('hidden')));document.querySelectorAll('#pb i').forEach((i,k)=>i.classList.toggle('on',k<=step));$('prev').style.visibility=step?'visible':'hidden';$('next').textContent=step===3?T('Enviar solicitud','Submit application'):T('Siguiente','Next')}
+function ageNote(){if(!$('f-dob').value){$('age-note').textContent='';return}const a=ageOf($('f-dob').value);$('age-note').textContent=a<3?T('Nuestras clases empiezan a partir de los 3 años.','Our lessons start from age 3.'):T(`Edad calculada: ${a} años.`,`Calculated age: ${a}.`)}
+function showStep(){document.querySelectorAll('[data-step]').forEach(f=>f.classList.toggle('hidden',+f.dataset.step!==step||!$('done').classList.contains('hidden')));document.querySelectorAll('#pb i').forEach((i,k)=>i.classList.toggle('on',k<=step));$('prev').style.visibility=step?'visible':'hidden';$('next').textContent=step===3?T('Continuar en WhatsApp','Continue in WhatsApp'):T('Siguiente','Next')}
 
 
 /* ================= MAPA ================= */
@@ -711,12 +712,33 @@ $('l-es').addEventListener('click',()=>setLang('es'));
 $('l-en').addEventListener('click',()=>setLang('en'));
 $('f-dob').addEventListener('input',ageNote);
 $('avail').addEventListener('click',e=>{const k=e.target.dataset.k;if(!k)return;av.has(k)?av.delete(k):av.add(k);e.target.setAttribute('aria-pressed',av.has(k));e.target.textContent=av.has(k)?'✓':''});
-$('prev').addEventListener('click',()=>{if(step>0){step--;showStep()}});
-$('next').addEventListener('click',()=>{
- if(step<3){if(step===0&&ageOf($('f-dob').value)<3)return;step++;showStep();return}
- if(!$('f-rgpd').checked||!($('f-img-y').checked||$('f-img-n').checked)){$('err').textContent=T('Acepta la política de privacidad y responde a la pregunta de imagen.','Please accept the privacy policy and answer the image question.');return}
- $('err').textContent='';
- $('done').classList.remove('hidden');document.querySelectorAll('[data-step]').forEach(f=>f.classList.add('hidden'));$('nav2').classList.add('hidden');$('pb').classList.add('hidden')});
+$('prev').addEventListener('click',()=>{$('err').textContent='';if(step>0){step--;showStep()}});
+/* solicitud -> mensaje de WhatsApp (sin datos de salud) */
+function stepError(){const v=id=>$(id).value.trim();
+ if(step===0){if(!v('f-name'))return T('Escribe el nombre del alumno.',"Enter the player's name.");
+  const d=v('f-dob'),a=ageOf(d);if(!d||a<0||a>100)return T('Indica una fecha de nacimiento válida.','Enter a valid date of birth.');
+  if(a<3)return T('Nuestras clases empiezan a partir de los 3 años.','Our lessons start from age 3.')}
+ if(step===2){if(!v('f-tutor'))return T('Escribe el nombre de la persona de contacto.',"Enter the contact person's name.");
+  if(v('f-tel').replace(/\D/g,'').length<9)return T('Escribe un teléfono válido.','Enter a valid phone number.')}
+ if(step===3&&(!$('f-rgpd').checked||!($('f-img-y').checked||$('f-img-n').checked)))return T('Marca el consentimiento y responde a la pregunta de imagen.','Please tick the consent box and answer the image question.');
+ return ''}
+function waLink(){const v=id=>$(id).value.trim(),dn={L:T('Lunes','Monday'),M:T('Martes','Tuesday'),X:T('Miércoles','Wednesday'),J:T('Jueves','Thursday'),V:T('Viernes','Friday')};
+ const days=slots.map(s=>{const h=fr.filter(x=>av.has(s+'-'+x));return h.length?dn[s]+' '+h.join(', '):''}).filter(Boolean).join(' · ');
+ const m=[T('Hola, quiero solicitar plaza en la academia.',"Hello, I'd like to apply for a place at the academy."),'',
+  T('Alumno: ','Player: ')+v('f-name'),
+  T('Nacimiento: ','Date of birth: ')+v('f-dob').split('-').reverse().join('/')+T(` (${ageOf(v('f-dob'))} años)`,` (age ${ageOf(v('f-dob'))})`),
+  T('Nivel: ','Level: ')+v('f-lvl'),T('Modalidad: ','Format: ')+v('f-mod'),T('Sede: ','Venue: ')+v('f-sede'),
+  T('Disponibilidad: ','Availability: ')+(days||T('por concretar','to be agreed')),
+  T('Contacto: ','Contact: ')+v('f-tutor')+' · '+v('f-tel'),
+  T('Imágenes en web y redes: ','Images on web and social media: ')+($('f-img-y').checked?T('sí autorizo','authorised'):T('no autorizo','not authorised'))];
+ return 'https://wa.me/34611662877?text='+encodeURIComponent(m.join('\n'))}
+$('next').addEventListener('click',()=>{const er=stepError();$('err').textContent=er;if(er)return;
+ if(step<3){step++;showStep();return}
+ const u=waLink();$('wa-go').href=u;
+ $('done').classList.remove('hidden');showStep();$('nav2').classList.add('hidden');$('pb').classList.add('hidden');
+ try{window.open(u,'_blank','noopener')}catch(e){}});
+$('wa-edit').addEventListener('click',()=>{$('done').classList.add('hidden');$('nav2').classList.remove('hidden');$('pb').classList.remove('hidden');step=0;showStep()});
+$('f').addEventListener('submit',e=>{e.preventDefault();$('next').click()});
 $('m-ok').addEventListener('click',()=>mapLoad());
 $('m-form').addEventListener('submit',e=>{e.preventDefault();const q=$('m-q').value.trim();if(q)mapLoad(/tenerife|adeje/i.test(q)?q:q+', Adeje, Tenerife')});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-map]');if(!b)return;mapLoad(b.dataset.map);if(!b.classList.contains('chip'))$('mapa').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})});
