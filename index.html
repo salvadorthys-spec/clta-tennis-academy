@@ -4,7 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Christian Larsen Tennis Academy</title>
-<meta name="description" content="Web cinematográfica de una academia de tenis en Adeje, Tenerife: al hacer scroll se suceden fotos aéreas reales del club a plena luz del día (vistas de dron de las pistas, el pádel, la terraza y la montaña) con zoom lento y fundidos encadenados, y titulares grandes en mayúsculas y cursiva. Incluye manifiesto, valores, programas por edades, campus, sedes con mapa y formulario de inscripción. Negro, blanco y azul marino.">
+<meta name="description" content="Clases de tenis en Adeje, Tenerife Sur, para niños desde los 3 años y adultos. Grupos reducidos, clases particulares y campus, en español e inglés.">
+<link rel="icon" type="image/png" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<meta property="og:type" content="website"><meta property="og:url" content="https://salvadorthys-spec.github.io/clta-tennis-academy/"><meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Christian Larsen Tennis Academy · Adeje, Tenerife Sur"><meta property="og:description" content="Clases de tenis en Adeje, Tenerife Sur, para niños desde los 3 años y adultos. Grupos reducidos, clases particulares y campus, en español e inglés.">
+<meta property="og:image" content="https://salvadorthys-spec.github.io/clta-tennis-academy/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
@@ -195,6 +200,25 @@ h2.cap{text-transform:uppercase;letter-spacing:-.025em}
 .gnav button{width:52px;height:52px;border-radius:50%;border:1px solid #3a3a3a;background:none;color:var(--wht);font:700 20px Inter;cursor:pointer;transition:background .2s,color .2s}
 .gnav button:hover{background:var(--navy);color:#fff;border-color:#5f86e0}
 .gals .note a{color:var(--neon)}
+/* fotos aéreas a todo lo ancho */
+.wide{position:relative;height:clamp(300px,46vw,620px);overflow:hidden;background:#0a0a0a}
+.wide img{width:100%;height:100%;object-fit:cover;object-position:50% 34%;display:block}
+.wide::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--blk),transparent 22%,transparent 78%,var(--blk))}
+.final{isolation:isolate;padding-block:clamp(110px,15vw,210px)}
+.final>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 46%;z-index:-2}
+.final::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(5,5,5,.5),rgba(5,8,20,.66) 55%,var(--blk))}
+.final .lead{color:#f0f0ec}
+.final .big em{color:#b9ceff}
+/* programas: carrusel táctil en móvil */
+@media(max-width:600px){
+.prog{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*max(5vw,16px));padding:4px max(5vw,16px) 18px;scroll-padding-inline:max(5vw,16px);scrollbar-width:none}
+.prog::-webkit-scrollbar{display:none}
+.prog .pc{flex:0 0 82%;scroll-snap-align:start;opacity:1!important}
+.pdots{display:flex;justify-content:center;gap:8px;margin-top:4px}
+.pdots i{width:8px;height:8px;border-radius:8px;background:#3a3f4d;transition:width .25s,background .25s}
+.pdots i.on{width:24px;background:var(--neon)}
+}
+@media(min-width:601px){.pdots{display:none}}
 .pc img.ph{display:block;width:100%;height:190px;object-fit:cover;transform:translateZ(30px);filter:saturate(1.05) contrast(1.03)}
 .pc:nth-child(6) img.ph{object-position:50% 45%}
 .portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -428,8 +452,8 @@ footer .leg{border-top:1px solid var(--line);margin-top:34px;padding-top:18px;fo
 </div></section>
 
 <!-- METODOLOGIA -->
-<section class="band" style="padding-top:0"><div class="in">
-  <div class="bd" aria-hidden="true"><div class="x"><div class="y"></div></div></div>
+<div class="wide"><img data-fr="5" alt="Alumnos y entrenadores de la academia en la pista, vistos desde el aire"></div>
+<section class="band"><div class="in">
   <h2 class="rv cap" style="margin-top:56px" data-hes="Nuestra &lt;em&gt;metodología.&lt;/em&gt;" data-hen="Our &lt;em&gt;method.&lt;/em&gt;"></h2>
   <p class="lead rv" data-es="Un plan de entrenamiento completo que trabaja las cuatro dimensiones del jugador, adaptado a cada edad." data-en="A complete training plan that develops the four dimensions of a player, adapted to every age.">Un plan de entrenamiento completo que trabaja las cuatro dimensiones del jugador, adaptado a cada edad.</p>
   <div class="g4" id="pils"></div>
@@ -443,6 +467,7 @@ footer .leg{border-top:1px solid var(--line);margin-top:34px;padding-top:18px;fo
     <a class="btn o rv" href="#programas" data-es="Descargar Programa Deportivo (PDF)" data-en="Download Sports Programme (PDF)">Descargar Programa Deportivo (PDF)</a>
   </div>
   <div class="prog" id="progs"></div>
+  <div class="pdots" id="pdots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
 </div></section>
 
 <!-- GALERÍA -->
@@ -589,7 +614,7 @@ footer .leg{border-top:1px solid var(--line);margin-top:34px;padding-top:18px;fo
 </div></section>
 
 <!-- CTA -->
-<section class="band final"><div class="in">
+<section class="band final"><img data-fr="2" alt=""><div class="in">
     <h2 class="rv big" data-hes="Reserva &lt;em&gt;tu clase.&lt;/em&gt;" data-hen="Book &lt;em&gt;your lesson.&lt;/em&gt;"></h2>
   <p class="lead rv" style="margin:0 auto 26px" data-es="Sin matrícula, sin compromiso y con un equipo que vive el tenis contigo." data-en="No registration fee, no commitment, and a team that lives tennis with you.">Sin matrícula, sin compromiso y con un equipo que vive el tenis contigo.</p>
   <div class="rv" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
@@ -764,6 +789,8 @@ const gal=[['montana','Pistas con vistas al Teide y al mar','Courts with mountai
 function renderGal(){$('gal').innerHTML=gal.map((g,i)=>`<figure class="gi${i%3===0?' tall':''}"><img src="${PURL[g[0]]||''}" alt="${esc(T(g[1],g[2]))}" loading="lazy"><figcaption>${esc(T(g[1],g[2]))}</figcaption></figure>`).join('')}
 const FR=window.FRAMES||[],bm=new Array(FR.length);let floaded=0;
 if(FR.length){try{$('load').style.background="linear-gradient(rgba(6,7,8,.42),rgba(6,7,8,.6)),url(data:image/webp;base64,"+FR[0]+") center/cover no-repeat"}catch(e){}}
+document.querySelectorAll('img[data-fr]').forEach(im=>{const f=FR[+im.dataset.fr];if(!f)return;const b=atob(f),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);im.src=URL.createObjectURL(new Blob([u],{type:'image/webp'}))});
+$('progs').addEventListener('scroll',()=>{const g=$('progs'),n=g.children.length,k=Math.round(g.scrollLeft/Math.max(1,g.scrollWidth-g.clientWidth)*(n-1));document.querySelectorAll('#pdots i').forEach((d,i)=>d.classList.toggle('on',i===k))},{passive:true});
 const film=$('film'),fx=film.getContext('2d');
 function fdecode(i){
  const bin=atob(FR[i]),u=new Uint8Array(bin.length);for(let k=0;k<bin.length;k++)u[k]=bin.charCodeAt(k);
